@@ -52,11 +52,15 @@ public class CpuSimulator {
 
         double avgWtFcfs = totalWtFcfs / workload.size();
         double avgTatFcfs = totalTatFcfs / workload.size();
+        // Throughput = processes completed / total time to complete them all
+        double throughputFcfs = (double) workload.size() / currentTime;
 
         System.out.println("\n[1] First-Come, First-Served (FCFS)");
         System.out.println("Gantt Chart: | " + String.join(" | ", fcfsGantt) + " |");
         System.out.printf("Average Waiting Time: %.2f ms%n", avgWtFcfs);
         System.out.printf("Average Turnaround Time: %.2f ms%n", avgTatFcfs);
+        System.out.printf("Throughput: %d processes / %d ms = %.4f processes/ms%n",
+                workload.size(), currentTime, throughputFcfs);
 
         List<String> sjfGantt = new ArrayList<>();
         int n = workload.size();
@@ -105,13 +109,18 @@ public class CpuSimulator {
 
         double avgWtSjf = totalWtSjf / n;
         double avgTatSjf = totalTatSjf / n;
+        double throughputSjf = (double) n / currentTime;
 
         System.out.println("\n[2] Shortest Job First (SJF - Non-preemptive)");
         System.out.println("Gantt Chart: | " + String.join(" | ", sjfGantt) + " |");
         System.out.printf("Average Waiting Time: %.2f ms%n", avgWtSjf);
         System.out.printf("Average Turnaround Time: %.2f ms%n", avgTatSjf);
+        System.out.printf("Throughput: %d processes / %d ms = %.4f processes/ms%n",
+                n, currentTime, throughputSjf);
 
         double diffWt = avgWtFcfs - avgWtSjf;
         System.out.printf("%nConclusion: SJF reduced average waiting time by %.1f ms compared to FCFS.%n", diffWt);
+        System.out.println("Throughput is equal for both because neither algorithm leaves the CPU idle:");
+        System.out.println("all work finishes at the same time; only the ORDER (and so the waiting) changes.");
     }
 }

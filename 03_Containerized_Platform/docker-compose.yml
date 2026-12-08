@@ -1,0 +1,21 @@
+# Network Diagnostic Workstation - two small services
+#   toolkit   : interactive diagnostic menu (Alpine Linux + bash)
+#   scheduler : CPU scheduling simulator (Java)
+services:
+  toolkit:
+    build: ./toolkit
+    image: ndw-toolkit
+    hostname: netdiag-workstation
+    stdin_open: true          # keep keyboard input open (like docker run -i)
+    tty: true                 # give it a terminal (like docker run -t)
+    volumes:
+      - ./logs:/app/logs      # I/O: logs written inside appear in ./logs on your PC
+    mem_limit: 128m           # hardware limits suited to a low-spec host
+    cpus: 0.5
+
+  scheduler:
+    build:
+      context: ..
+      dockerfile: 03_Containerized_Platform/scheduler/Dockerfile
+    image: ndw-scheduler
+    mem_limit: 256m
